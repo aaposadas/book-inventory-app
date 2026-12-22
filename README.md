@@ -1,6 +1,8 @@
 # Book Inventory App - Frontend
 
-A modern Angular application for managing your personal book collection with secure authentication.
+An Angular and TypeScript frontend for managing a personal book collection, backed by a separate ASP.NET Core API. Demonstrates authenticated workflows, API integration, reactive state and reusable loading/error states.
+
+**Open the [live app](https://book-inventory-app-seven.vercel.app/) (sign-in required)** · [Backend API and setup](https://github.com/aaposadas/book-inventory-api) · [Portfolio](https://andrew-posadas.dev)
 
 ## Features
 
@@ -14,7 +16,7 @@ A modern Angular application for managing your personal book collection with sec
 
 ## Tech Stack
 
-- **Angular 19** - Latest version with standalone components
+- **Angular 20** - Standalone component architecture with standalone components
 - **TypeScript** - Type-safe development
 - **Angular Signals** - Modern reactive state management
 - **RxJS** - Reactive programming
@@ -23,17 +25,17 @@ A modern Angular application for managing your personal book collection with sec
 
 ## Prerequisites
 
-- Node.js 18 or higher
+- Node.js 22.12+ (recommended; see [Angular 20.3 compatibility](https://angular.dev/reference/versions))
 - npm 9 or higher
-- Backend API running (see [Backend Repository](https://github.com/yourusername/book-inventory-api))
+- Backend API running (see [Backend Repository](https://github.com/aaposadas/book-inventory-api))
 
 ## Installation
 
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/yourusername/book-inventory-frontend.git
-   cd book-inventory-frontend
+   git clone https://github.com/aaposadas/book-inventory-app.git
+   cd book-inventory-app
    ```
 
 2. **Install dependencies**
@@ -49,14 +51,14 @@ A modern Angular application for managing your personal book collection with sec
    ```typescript
    export const environment = {
      production: false,
-     apiUrl: 'http://localhost:5000/api', // Your backend API URL
+     apiUrl: 'http://localhost:5210/api', // Your backend API URL
    };
    ```
 
 4. **Run development server**
 
    ```bash
-   ng serve
+   npm start
    ```
 
 5. **Open browser**
@@ -68,31 +70,25 @@ A modern Angular application for managing your personal book collection with sec
 ### Run development server
 
 ```bash
-ng serve
+npm start
 ```
 
 ### Run with custom port
 
 ```bash
-ng serve --port 4300
+npm start -- --port 4300
 ```
 
 ### Build for production
 
 ```bash
-ng build --configuration production
+npm run build -- --configuration production
 ```
 
 ### Run tests
 
 ```bash
-ng test
-```
-
-### Run linter
-
-```bash
-ng lint
+npm test
 ```
 
 ## Project Structure
@@ -156,7 +152,7 @@ src/
 ```typescript
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:5000/api',
+  apiUrl: 'http://localhost:5210/api',
 };
 ```
 
@@ -176,7 +172,6 @@ export const environment = {
 | `npm start`     | Start development server    |
 | `npm run build` | Build for production        |
 | `npm test`      | Run unit tests              |
-| `npm run lint`  | Run ESLint                  |
 | `npm run watch` | Build and watch for changes |
 
 ## Browser Support
@@ -190,7 +185,7 @@ export const environment = {
 
 This frontend requires the Book Inventory API backend:
 
-- Repository: [Backend Repository](https://github.com/yourusername/book-inventory-api)
+- Repository: [Backend Repository](https://github.com/aaposadas/book-inventory-api)
 - Make sure the backend is running before starting the frontend
 
 ## Contributing
@@ -210,9 +205,11 @@ This frontend requires the Book Inventory API backend:
 - Use signals for state management
 - Keep components focused and small
 
-## Known Issues
+## Troubleshooting
 
-- None at the moment
+- **Login/API errors:** start the API at port 5210, confirm the environment URL and allow the frontend origin on the API.
+- **Protected routes:** the hosted app redirects signed-out visitors to login; the local setup can be used to explore the full workflow.
+- **ISBN lookup failures:** inspect the network/error response and confirm the backend Google Books configuration.
 
 ## Future Enhancements
 
@@ -223,13 +220,9 @@ This frontend requires the Book Inventory API backend:
 - [ ] Book recommendations
 - [ ] Reading progress tracking
 
-## License
-
-MIT License - see [LICENSE](LICENSE) file for details
-
 ## Author
 
-[Your Name] - [Your Email]
+**Andrew Posadas** · [GitHub](https://github.com/aaposadas) · [Portfolio](https://andrew-posadas.dev)
 
 ## Acknowledgments
 
